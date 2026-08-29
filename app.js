@@ -13,13 +13,22 @@ fileInput.addEventListener("change", async () => {
   if (!files.length) return;
   emptyHint.classList.add("hidden");
 
+  const skipped = [];
   for (const file of files) {
-    const buffer = await file.arrayBuffer();
-    const exif = parseExif(buffer);
-    const url = URL.createObjectURL(file);
-    addCard(file, url, exif);
+    try {
+      const buffer = await file.arrayBuffer();
+      const exif = parseExif(buffer);
+      const url = URL.createObjectURL(file);
+      addCard(file, url, exif);
+    } catch (err) {
+      // Kaputte/nicht lesbare Datei ueberspringen, restliche Bilder weiter anzeigen
+      skipped.push(file.name);
+    }
   }
   fileInput.value = "";
+  if (skipped.length) {
+    alert("Uebersprungen (Datei nicht lesbar): " + skipped.join(", "));
+  }
 });
 
 function addCard(file, url, exif) {

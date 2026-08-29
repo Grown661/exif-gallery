@@ -26,6 +26,15 @@ const EXIF_TAGS = {
 };
 
 function parseExif(arrayBuffer) {
+  try {
+    return parseExifUnsafe(arrayBuffer);
+  } catch (e) {
+    // Abgeschnittene/kaputte Datei: keine EXIF-Daten statt uncaught Error
+    return null;
+  }
+}
+
+function parseExifUnsafe(arrayBuffer) {
   const view = new DataView(arrayBuffer);
 
   // JPEG beginnt mit SOI-Marker 0xFFD8
@@ -42,6 +51,7 @@ function parseExif(arrayBuffer) {
     if (marker === 0xe1) {
       // "Exif\0\0" pruefen
       if (
+        offset + 10 <= view.byteLength &&
         view.getUint32(offset + 4) === 0x45786966 && // "Exif"
         view.getUint16(offset + 8) === 0x0000
       ) {
@@ -54,6 +64,8 @@ function parseExif(arrayBuffer) {
 }
 
 function parseTiff(view, tiffStart) {
+  // TIFF-Header (Byte-Order + Magic + IFD0-Offset) braucht 8 Bytes
+  if (tiffStart + 8 > view.byteLength) return null;
   // Byte-Order: "II" = little endian, "MM" = big endian
   const byteOrder = view.getUint16(tiffStart);
   let little;
