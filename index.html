@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EXIF Galerie</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <h1>EXIF Galerie</h1>
+  <label class="file-btn">
+    Bilder laden
+    <input type="file" id="fileInput" accept="image/jpeg" multiple hidden>
+  </label>
+</header>
+
+<p id="emptyHint" class="empty-hint">
+  Lade JPEG-Fotos — die EXIF-Daten (Kamera, Blende, ISO, Belichtung, Brennweite)
+  werden direkt im Browser aus den Datei-Bytes gelesen. Nichts wird hochgeladen.
+</p>
+
+<main id="gallery" class="gallery"></main>
+
+<div id="lightbox" class="lightbox hidden">
+  <button id="lightboxClose" class="lightbox-close" aria-label="Schliessen">&times;</button>
+  <div class="lightbox-content">
+    <img id="lightboxImg" alt="Grossansicht">
+    <aside id="metaPanel" class="meta-panel"></aside>
+  </div>
+</div>
+
+<script src="exif.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

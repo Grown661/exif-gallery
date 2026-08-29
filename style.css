@@ -1,0 +1,142 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #101216;
+  color: #e8eaf0;
+  min-height: 100vh;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 26px;
+  border-bottom: 1px solid #23262e;
+}
+
+.topbar h1 { font-size: 1.25rem; font-weight: 600; }
+
+.file-btn {
+  background: #4f8cff;
+  color: #fff;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.file-btn:hover { background: #3d7bef; }
+
+.empty-hint {
+  max-width: 560px;
+  margin: 60px auto;
+  text-align: center;
+  color: #8b93a7;
+  line-height: 1.6;
+  padding: 0 20px;
+}
+
+.hidden { display: none !important; }
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+  padding: 24px;
+}
+
+.card {
+  background: #191c22;
+  border: 1px solid #23262e;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.15s;
+}
+.card:hover { transform: translateY(-3px); border-color: #4f8cff; }
+
+.card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.card figcaption {
+  padding: 10px 12px;
+  font-size: 0.82rem;
+  color: #b8bfd0;
+  line-height: 1.5;
+  word-break: break-all;
+}
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 11, 14, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.lightbox-content {
+  display: flex;
+  gap: 0;
+  max-width: 92vw;
+  max-height: 88vh;
+  background: #191c22;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.lightbox-content img {
+  max-width: 62vw;
+  max-height: 88vh;
+  object-fit: contain;
+  background: #000;
+}
+
+.meta-panel {
+  width: 280px;
+  padding: 22px;
+  overflow-y: auto;
+}
+
+.meta-panel h2 {
+  font-size: 1rem;
+  margin-bottom: 14px;
+  word-break: break-all;
+}
+
+.meta-panel table { width: 100%; border-collapse: collapse; }
+
+.meta-panel th,
+.meta-panel td {
+  text-align: left;
+  padding: 7px 4px;
+  font-size: 0.88rem;
+  border-bottom: 1px solid #23262e;
+}
+
+.meta-panel th { color: #8b93a7; font-weight: 500; white-space: nowrap; padding-right: 14px; }
+
+.lightbox-close {
+  position: absolute;
+  top: 16px;
+  right: 22px;
+  background: none;
+  border: none;
+  color: #e8eaf0;
+  font-size: 2.4rem;
+  cursor: pointer;
+  line-height: 1;
+}
+
+@media (max-width: 720px) {
+  .lightbox-content { flex-direction: column; overflow-y: auto; }
+  .lightbox-content img { max-width: 92vw; max-height: 50vh; }
+  .meta-panel { width: auto; }
+}
