@@ -1,5 +1,7 @@
 # EXIF Galerie
 
+**Live-Demo:** https://grown661.github.io/exif-gallery/
+
 Foto-Galerie, die EXIF-Metadaten (Kamera, Blende, ISO, Belichtungszeit, Brennweite, Aufnahmedatum) **direkt im Browser aus den JPEG-Bytes liest** — mit einem selbst geschriebenen Mini-Parser auf DataView-Basis, ohne externe EXIF-Library. Die Bilder verlassen den Rechner nie.
 
 ## Features
